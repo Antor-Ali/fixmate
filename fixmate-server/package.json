@@ -1,0 +1,45 @@
+{
+  "name": "fixmate-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FixMate - Smart Device & Home Appliance Repair Service Platform API",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "fixmate",
+    "repair",
+    "express",
+    "mongodb",
+    "better-auth",
+    "stripe"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.30",
+    "better-auth": "^1.7.30",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "mongodb": "^7.10.0",
+    "multer": "^2.5.0",
+    "stripe": "^23.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
