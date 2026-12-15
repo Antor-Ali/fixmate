@@ -872,6 +872,7 @@ npm run test:watch
 | `503` from checkout / webhook / upload | The corresponding key (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `IMGBB_API_KEY`) is empty. |
 | `Origin not allowed by CORS policy` | Add the frontend origin to `CLIENT_URL` or `ALLOWED_ORIGINS`. For BetterAuth calls, include the matching `Origin` header and add it to `ALLOWED_ORIGINS` if it differs from `CLIENT_URL`. |
 | `401` with a JWT | Tokens expire after 15 minutes; get a fresh one from `/api/auth/token` using a valid session cookie. |
+| `Failed to decrypt private key` on session checks | The `jwkss` signing key was encrypted with a previous `BETTER_AUTH_SECRET`. Restore the old secret, or delete the `jwkss` documents (this only invalidates outstanding JWTs; cookie sessions keep working) and restart. If several deployments share one database, they must use the same secret. |
 | `400 Invalid Stripe webhook signature` | Wrong `STRIPE_WEBHOOK_SECRET`, or a proxy/body parser altered the raw body. The webhook route is registered before `express.json()`, so do not move it. |
 | First `npm test` hangs while downloading MongoDB | `mongodb-memory-server` is downloading the ~278 MB binary. Ensure network access to `fastdl.mongodb.org`; the binary is cached after the first run. |
 | `transactions: not supported` log in development | You are using a standalone MongoDB. Everything works; webhook writes use the non-transactional fallback protected by unique indexes. |
