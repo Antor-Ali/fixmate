@@ -96,17 +96,10 @@ const envSchema = z
       });
     }
 
-    if (value.NODE_ENV === "production") {
-      for (const key of ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "IMGBB_API_KEY"]) {
-        if (!value[key]) {
-          ctx.addIssue({
-            code: "custom",
-            path: [key],
-            message: `${key} is required when NODE_ENV=production`,
-          });
-        }
-      }
-    }
+   if (value.NODE_ENV === "production") {
+  // Stripe and ImgBB are optional for now.
+  // Keep production startup independent of these integrations.
+}
   });
 
 const parsed = envSchema.safeParse(process.env);
